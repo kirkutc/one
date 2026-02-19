@@ -1,0 +1,241 @@
+.hero {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  padding: 96px 0 40px;
+  background: radial-gradient(circle at top, #0ea5e9 0, #020617 45%);
+  color: #e5e7eb;
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.hero--active {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.hero__content {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.hero__text {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.hero__title {
+  font-size: 28px;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+
+.hero__subtitle {
+  margin: 0;
+  font-size: 14px;
+  color: #cbd5f5;
+}
+
+.hero__timer {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  font-size: 12px;
+}
+
+.hero__timer-value {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: #fbbf24;
+}
+
+.hero__quiz {
+  margin-top: 16px;
+}
+
+.quiz-card {
+  background: rgba(15, 23, 42, 0.85);
+  border-radius: 20px;
+  padding: 16px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.75);
+}
+
+.quiz-card__progress {
+  font-size: 12px;
+  color: #9ca3af;
+  margin-bottom: 8px;
+}
+
+.quiz-card__question {
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.quiz-card__options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.quiz-card__option {
+  border-radius: 999px;
+  padding: 10px 14px;
+  border: 1px solid rgba(148, 163, 184, 0.5);
+  background: rgba(15, 23, 42, 0.4);
+  color: #e5e7eb;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+}
+
+.quiz-card__option:hover {
+  background: rgba(30, 64, 175, 0.7);
+  border-color: #60a5fa;
+}
+
+.quiz-card__option:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+.quiz-card__option--selected {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  border-color: transparent;
+}
+
+.quiz-card__option-check {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  border: 2px solid rgba(226, 232, 240, 0.7);
+  flex-shrink: 0;
+}
+
+.quiz-card__option--selected .quiz-card__option-check {
+  background: white;
+  border-color: rgba(15, 23, 42, 0.9);
+}
+
+.quiz-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+.quiz-card__next {
+  margin-left: auto;
+  border-radius: 999px;
+  padding: 9px 16px;
+  border: none;
+  background: #38bdf8;
+  color: #0f172a;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.15s ease, transform 0.08s ease, box-shadow 0.15s ease;
+  box-shadow: 0 12px 30px rgba(56, 189, 248, 0.35);
+}
+
+.quiz-card__next:disabled {
+  opacity: 0.4;
+  cursor: default;
+  box-shadow: none;
+}
+
+.quiz-card__next:not(:disabled):active {
+  transform: translateY(1px) scale(0.98);
+  box-shadow: 0 6px 18px rgba(56, 189, 248, 0.4);
+}
+
+.hero__product {
+  order: -1;
+}
+
+.hero__product-card {
+  border-radius: 24px;
+  padding: 10px;
+  background: radial-gradient(circle at top left, rgba(59, 130, 246, 0.8), rgba(15, 23, 42, 0.9));
+  box-shadow: 0 32px 70px rgba(15, 23, 42, 0.9);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 360px;
+}
+
+.hero__product-image {
+  border-radius: 18px;
+  object-fit: cover;
+  aspect-ratio: 4 / 3;
+}
+
+.hero__product-info {
+  padding-inline: 4px 2px;
+  padding-bottom: 4px;
+}
+
+.hero__product-name {
+  margin: 0 0 4px;
+  font-size: 18px;
+}
+
+.hero__product-tagline {
+  margin: 0;
+  font-size: 13px;
+  color: #cbd5f5;
+}
+
+@media (min-width: 768px) {
+  .hero {
+    padding: 110px 0 56px;
+  }
+
+  .hero__content {
+    flex-direction: row;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .hero__text {
+    flex: 1.2;
+  }
+
+  .hero__product {
+    order: 0;
+    flex: 1;
+    display: flex;
+    justify-content: center;
+  }
+
+  .hero__title {
+    font-size: 34px;
+  }
+
+  .hero__subtitle {
+    font-size: 15px;
+  }
+}
+

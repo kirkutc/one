@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Promo Landing</title>
+  <link rel="stylesheet" href="./styles/base.css">
+  <link rel="stylesheet" href="./blocks/hero/hero.css">
+  <link rel="stylesheet" href="./blocks/analysis/analysis.css">
+  <link rel="stylesheet" href="./blocks/offer/offer.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <div class="site-header__logo">Promo<span>Day</span></div>
+      <button class="site-header__cta" type="button" data-scroll-target="#hero">
+        Начать квиз
+      </button>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <!-- Hero block (screen 1) -->
+    <!-- BEGIN hero block -->
+    <section id="hero" class="hero hero--active" aria-labelledby="hero-title">
+      <div class="hero__content">
+        <div class="hero__text">
+          <h1 id="hero-title" class="hero__title"></h1>
+          <p class="hero__subtitle"></p>
+
+          <div class="hero__timer" aria-label="Оставшееся время на квиз">
+            <span class="hero__timer-label">До конца квиза:</span>
+            <span class="hero__timer-value" id="quiz-timer">02:00</span>
+          </div>
+
+          <div class="hero__quiz" id="quiz-root"></div>
+        </div>
+
+        <div class="hero__product">
+          <div class="hero__product-card">
+            <img
+              src="https://images.pexels.com/photos/32300575/pexels-photo-32300575.jpeg?auto=compress&cs=tinysrgb&w=800"
+              alt="Умная колонка SonicWave X1"
+              class="hero__product-image"
+            >
+            <div class="hero__product-info">
+              <h2 class="hero__product-name">SonicWave X1</h2>
+              <p class="hero__product-tagline">Умная колонка, которая слышит вас лучше всех.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- END hero block -->
+
+    <!-- Analysis block (screen 2) -->
+    <!-- BEGIN analysis block -->
+    <section id="analysis" class="analysis" aria-label="Анализ ваших ответов">
+      <div class="analysis__inner">
+        <div class="analysis__loader">
+          <div class="analysis__spinner"></div>
+          <span class="analysis__loader-text">Анализируем ваши ответы…</span>
+        </div>
+
+        <div class="analysis__result" id="analysis-result"></div>
+      </div>
+    </section>
+    <!-- END analysis block -->
+
+    <!-- Offer block (screen 3) -->
+    <!-- BEGIN offer block -->
+    <section id="offer" class="offer" aria-labelledby="offer-title">
+      <div class="offer__inner">
+        <div class="offer__info">
+          <h2 id="offer-title" class="offer__title"></h2>
+          <p class="offer__description"></p>
+
+          <div class="offer__product">
+            <img
+              src="https://images.pexels.com/photos/32300575/pexels-photo-32300575.jpeg?auto=compress&cs=tinysrgb&w=800"
+              alt="Умная колонка SonicWave X1"
+              class="offer__product-image"
+            >
+            <div class="offer__product-meta">
+              <span class="offer__badge">-35% только сегодня</span>
+              <div class="offer__prices">
+                <span class="offer__price-current">7 490 ₽</span>
+                <span class="offer__price-old">11 490 ₽</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="offer__form-wrap">
+          <form class="offer__form" id="order-form" novalidate>
+            <h3 class="offer__form-title">Забронировать цену</h3>
+
+            <label class="offer__field">
+              <span class="offer__field-label">Имя и фамилия</span>
+              <input
+                type="text"
+                name="fullName"
+                class="offer__input"
+                placeholder="Иван Иванов"
+                required
+              >
+            </label>
+
+            <label class="offer__field offer__field--phone">
+              <span class="offer__field-label">Мобильный телефон</span>
+              <div class="offer__phone-wrapper">
+                <button
+                  class="offer__country"
+                  type="button"
+                  id="country-selector"
+                  aria-haspopup="listbox"
+                  aria-expanded="false"
+                >
+                  <span class="offer__country-flag" id="country-flag">🇷🇺</span>
+                  <span class="offer__country-code" id="country-code">+7</span>
+                </button>
+                <input
+                  type="tel"
+                  name="phone"
+                  class="offer__input offer__input--phone"
+                  placeholder="900 000-00-00"
+                  required
+                >
+              </div>
+              <ul class="offer__country-list" id="country-list" role="listbox"></ul>
+            </label>
+
+            <label class="offer__field">
+              <span class="offer__field-label">Электронная почта</span>
+              <input
+                type="email"
+                name="email"
+                class="offer__input"
+                placeholder="name@example.com"
+                required
+              >
+            </label>
+
+            <button class="offer__submit" type="submit">
+              Отправить заявку
+            </button>
+
+            <p class="offer__hint">
+              Нажимая на кнопку, вы соглашаетесь с обработкой персональных данных.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+    <!-- END offer block -->
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <span class="site-footer__copy">© 2026 PromoDay. Все права защищены.</span>
+      <a href="#hero" class="site-footer__link" data-scroll-target="#hero">Наверх</a>
+    </div>
+  </footer>
+
+  <script src="./scripts/main.js"></script>
+  <script src="./blocks/hero/hero.js"></script>
+  <script src="./blocks/analysis/analysis.js"></script>
+  <script src="./blocks/offer/offer.js"></script>
+</body>
+</html>
+
